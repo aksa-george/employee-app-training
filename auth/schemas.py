@@ -4,14 +4,14 @@ from models.employee import EmployeeRole
 
 
 class TokenResponse(BaseModel):
-    access_token:str
-    refresh_token : str
+    access_token: str
+    refresh_token: str
     token_type: str = "bearer"
 
 
 class LoginRequest(BaseModel):
-    email:str
-    password:str
+    email: str
+    password: str
 
 
 class TokenPayload(BaseModel):
@@ -21,6 +21,6 @@ class TokenPayload(BaseModel):
     email: str
     role: EmployeeRole
 
-class Refresh_Token_Request(BaseModel):
-    refresh_token:str
 
+class Refresh_Token_Request(BaseModel):
+    refresh_token: str

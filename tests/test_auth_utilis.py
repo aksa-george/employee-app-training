@@ -1,11 +1,10 @@
 import pytest
 from auth.utilis import hash_password, verify_password
 
+
 @pytest.fixture
 def password():
     return hash_password("secret123")
-
-
 
 
 def test_verify_password_accepts_correct_password(password):

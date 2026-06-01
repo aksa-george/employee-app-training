@@ -1,7 +1,9 @@
 from fastapi import FastAPI
-from middleware.logger import RequestLoggingMiddleware # middleware.logger gives the file logger.py stored in middleware folder in our system request logging middleware is the class created by us
+from middleware.logger import (
+    RequestLoggingMiddleware,
+)  # middleware.logger gives the file logger.py stored in middleware folder in our system request logging middleware is the class created by us
 from fastapi.middleware.cors import CORSMiddleware
-from auth.dependancies import get_current_user
+
 
 def configure_middleware(app: FastAPI) -> None:
     """
@@ -9,7 +11,7 @@ def configure_middleware(app: FastAPI) -> None:
 
     Stack (request): CORS -> request logging -> process time -> routes.
     """
-    #app.add_middleware(ProcessTimeMiddleware)
+    # app.add_middleware(ProcessTimeMiddleware)
     app.add_middleware(RequestLoggingMiddleware)
     app.add_middleware(
         CORSMiddleware,

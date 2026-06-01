@@ -1,14 +1,12 @@
 from sqlalchemy import Table, Column, Integer, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
 from database.connection import Base
 
 employee_department = Table(
     "employee_department",
     Base.metadata,
     Column("employee_id", Integer, ForeignKey("employees.id"), primary_key=True),
-    Column("department_id", Integer, ForeignKey("department.id"), primary_key=True)
+    Column("department_id", Integer, ForeignKey("department.id"), primary_key=True),
 )
-
 
 
 # class employee_department(Base):

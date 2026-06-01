@@ -1,6 +1,3 @@
-
-
-
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
@@ -26,25 +23,19 @@ async def test_create_employee_persists_the_record():
 
     async with session_factory() as db:
         body = Create_Employee_Input(
-            name="Ada",
-            email="ada@example.com",
-            age=22,
-            password="secret123",
-            address = None,
-            department_id = None
+            name="Ada", email="ada@example.com", age=22, password="secret123", address=None, department_id=None
         )
-        employee = await employee_service.create(db, body.name, body.email,body.age, body.password,body.address,body.department_id)
-        
+        employee = await employee_service.create(
+            db, body.name, body.email, body.age, body.password, body.address, body.department_id
+        )
 
         assert employee.id is not None
         assert employee.name == "Ada"
         assert employee.email == "ada@example.com"
-        assert employee.age==22
-        assert employee.password=="secret123"
-        assert employee.address == None
-        assert employee.department_id == None
-
-
+        assert employee.age == 22
+        assert employee.password == "secret123"
+        assert employee.address is None
+        assert employee.department_id is None
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)

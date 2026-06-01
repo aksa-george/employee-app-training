@@ -15,7 +15,7 @@ def datetime_to_iso(value: datetime | None) -> str | None:
 class Entity(Base):
     """Shared persistence fields for all domain entities."""
 
-    __abstract__ = True # means this class is abstract and doesnt have life of its own
+    __abstract__ = True  # means this class is abstract and doesnt have life of its own
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True, index=True)
 

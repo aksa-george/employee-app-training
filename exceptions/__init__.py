@@ -17,9 +17,10 @@ class ConflictException(AppException):
 class BadRequestException(AppException):
     """Client input is invalid in a way Pydantic validation didn't catch."""
 
+
 class UnauthorisedException(AppException):
     """Client username and password is incorrect"""
 
+
 class ForbiddenException(AppException):
     """Invalid Role"""
-                                              
