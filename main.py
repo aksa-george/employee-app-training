@@ -50,8 +50,3 @@ app.include_router(address_router)
 
 
 
-@app.get("/health", tags=["Health"])
-def health_check():
-    return {"status": "healthy", "env": settings.app_env, "debug": settings.debug}
-
-
