@@ -18,13 +18,20 @@ services:
       timeout: 5s
       retries: 5
 
+  server:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: employee_server_container
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    environment:
+      - database_url=postgresql+asyncpg://postgres:postgres@postgres:5432/employee_db
+
 volumes:
   postgres_data:
 
-server:
-  build:
-    context:
-    dockerfile: dockerfile
-  container_name: employee_server_container
-  ports:
-    - "8000":
